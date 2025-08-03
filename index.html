@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>QuocTaiRiuLai🇻🇳</title>
+  <style>
+    body {
+      background-color: #000;
+      color: white;
+      font-family: Arial, sans-serif;
+      padding: 10px;
+    }
+
+    .menu {
+      width: 320px;
+      border: 2px solid gold;
+      border-radius: 15px;
+      background-color: #111;
+      padding: 15px;
+      overflow-y: auto;
+      max-height: 90vh;
+    }
+
+    .tab-buttons {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 15px;
+    }
+
+    .tab-button {
+      flex: 1;
+      text-align: center;
+      padding: 6px 0;
+      font-weight: bold;
+      border: 2px solid cyan;
+      background-color: #003366;
+      border-radius: 10px;
+      cursor: pointer;
+      color: white;
+      margin: 0 5px;
+    }
+
+    .tab-button.active {
+      background-color: cyan;
+      color: black;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .title {
+      text-align: center;
+      color: #00ccff;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      color: cyan;
+      margin: 10px 0 5px;
+      font-size: 15px;
+      font-weight: bold;
+    }
+
+    .option {
+      background-color: #222;
+      border-radius: 12px;
+      padding: 6px 10px;
+      margin: 6px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .option input[type="checkbox"] {
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid gold;
+      border-radius: 50%;
+      margin-right: 10px;
+      background-color: red;
+    }
+
+    .option input[type="checkbox"]:checked {
+      background-color: green;
+    }
+
+    .label {
+      font-size: 15px;
+      color: red;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #aaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="menu">
+    <div class="title">QuocTaiRiuLai🇻🇳</div>
+
+    <div class="tab-buttons">
+      <div class="tab-button active" onclick="switchTab('home')">HOME</div>
+      <div class="tab-button" onclick="switchTab('info')">INFO</div>
+    </div>
+
+    <div id="home" class="tab-content active">
+      <div class="section-title">Chức năng SAFE</div>
+
+      <div class="option"><input type="checkbox" onchange="toggle('espName', this.checked)"><span class="label">ESP Name</span></div>
+      <div class="option"><input type="checkbox" onchange="toggle('espLine', this.checked)"><span class="label">ESP Line</span></div>
+      <div class="option"><input type="checkbox" onchange="toggle('espDist', this.checked)"><span class="label">ESP Distance</span></div>
+      <div class="option"><input type="checkbox" onchange="toggle('aimbot', this.checked)"><span class="label">Aimbot</span></div>
+      <div class="option"><input type="checkbox" onchange="toggle('speed', this.checked)"><span class="label">Speed Hack</span></div>
+      <div class="option"><input type="checkbox" onchange="toggle('antiban', this.checked)"><span class="label">Antiban</span></div>
+      <div class="option"><input type="checkbox" onchange="toggle('bypassLogin', this.checked)"><span class="label">Bypass Login</span></div>
+      <div class="option"><input type="checkbox" onchange="toggle('jump', this.checked)"><span class="label">Jump Hack</span></div>
+      <div class="option"><input type="checkbox" onchange="toggle('wallShot', this.checked)"><span class="label">Wall Shot</span></div>
+      <div class="option"><input type="checkbox" onchange="toggle('noRecoil', this.checked)"><span class="label">No Recoil</span></div>
+      <div class="option"><input type="checkbox" onchange="toggle('straight', this.checked)"><span class="label">Bullet Straight</span></div>
+    </div>
+
+    <div id="info" class="tab-content">
+      <div class="section-title">Thông tin</div>
+      <div class="footer">
+        Developer: QuocTaiRiuLai🇻🇳<br>
+        TikTok: @obiiyeuemm<br>
+        Phiên bản: H5GG v7.9<br>
+        Cảnh báo: Premium ko cần sợ💢
+
+Cần build code inbox zalo📲: 0.394.615.632
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById(tabName).classList.add('active');
+    }
+
+    function toggle(key, enabled) {
+      const mem = {
+        espName:     {addr: 0x1032A1F4, type: 'I8', on: 1, off: 0},
+        espLine:     {addr: 0x1032A200, type: 'I8', on: 1, off: 0},
+        espDist:     {addr: 0x1032A21C, type: 'I8', on: 1, off: 0},
+        aimbot:      {addr: 0x1045C3D8, type: 'I8', on: 1, off: 0},
+        speed:       {addr: 0x1050F2B0, type: 'F32', on: 2.0, off: 1.0},
+        antiban:     {addr: 0x10678190, type: 'I8', on: 1, off: 0},
+        bypassLogin: {addr: 0x107123A4, type: 'I8', on: 1, off: 0},
+        jump:        {addr: 0x1082B0C8, type: 'F32', on: 25.0, off: 1.0},
+        wallShot:    {addr: 0x1094DAB4, type: 'I8', on: 1, off: 0},
+        noRecoil:    {addr: 0x10A5EF78, type: 'I8', on: 1, off: 0},
+        straight:    {addr: 0x10B6F123, type: 'I8', on: 1, off: 0},
+      };
+      const val = mem[key];
+      if (val) h5gg.setValue(val.addr, enabled ? val.on : val.off, val.type);
+    }
+  </script>
+</body>
+</html>
